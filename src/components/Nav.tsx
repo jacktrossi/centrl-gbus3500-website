@@ -2,7 +2,6 @@ import { CaretDown, List, X } from '@phosphor-icons/react';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router';
-import { Mark } from './Mark';
 
 type Item = { to: string; title: string; detail: string };
 
@@ -217,8 +216,7 @@ export function Nav() {
     <>
       <header className="nav">
         <Link to="/" className="brand" aria-label="Centrl home">
-          <Mark />
-          <span>Centrl</span>
+          <img src="/centrl-logo-light.svg" alt="" width={100} height={25} style={{ display: 'block', objectFit: 'contain', flexShrink: 0 }} />
         </Link>
 
         <nav className="nav-links" aria-label="Primary">
