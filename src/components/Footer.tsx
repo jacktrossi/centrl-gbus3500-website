@@ -27,7 +27,7 @@ export function Footer() {
       </div>
 
       <div className="wordmark-wrap" aria-hidden="true">
-        <p className="wordmark">Centrl</p>
+        <img src="/centrl-logo-light.svg" alt="" style={{ display: 'block', width: 'min(72%, 760px)', height: 'auto', margin: '0 auto', opacity: 0.12 }} />
       </div>
 
       <div className="foot-bottom">
