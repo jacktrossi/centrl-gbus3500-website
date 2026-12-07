@@ -4,11 +4,11 @@ export function CloseCta() {
   return (
     <section className="close">
       <h2>
-        One place for everything you use.
+        Your AI workforce, in one place.
       </h2>
-      <p>Ask once. Centrl handles the rest.</p>
-      <Link to="/contact" className="cta">
-        Start with Centrl
+      <p>Discover your first agent and join early access.</p>
+      <Link to="/contact?plan=Free" className="cta">
+        Start free
       </Link>
     </section>
   );

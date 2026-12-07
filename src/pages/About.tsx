@@ -12,7 +12,7 @@ const principles = [
   },
   {
     title: 'Small teams, plainly',
-    body: 'Built for service businesses of about 2 to 30 people, where the owner is still on the job.',
+    body: 'Built for independent professionals, entrepreneurs, and knowledge-service teams of up to 10 people.',
   },
   {
     title: 'A record a person can read',
@@ -25,7 +25,7 @@ export function About() {
     <>
       <Seo
         title="About | Centrl"
-        description="Centrl is built for owners and operators of small service businesses who lose hours to admin across email, calendars, CRM, and chat."
+        description="Centrl helps independent professionals and small teams discover, deploy, and manage an AI workforce."
         path="/about"
       />
       <header className="page-hero">
@@ -34,7 +34,7 @@ export function About() {
           <span className="dim"> who is still on the job.</span>
         </h1>
         <p>
-          Centrl exists so a small service business can ask once and have the operational work move.
+          Centrl exists to make recurring work easier to delegate and supervise through specialized agents in one connected workspace.
         </p>
       </header>
 

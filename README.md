@@ -48,7 +48,7 @@ Known routes are rewritten to the app in `public/_redirects`, so a direct visit 
 
 - Home
 - Features
-- Pricing (`$149` a month)
+- Pricing (Free, Personal, Professional, Business)
 - About
 - Contact (`hello@centrl.rossinetwork.com`)
 - Privacy

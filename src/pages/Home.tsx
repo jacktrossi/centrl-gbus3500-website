@@ -8,14 +8,14 @@ import { GrowthMock, OpsMock, SupportMock } from '../components/Mocks';
 import { PromptStage } from '../components/PromptStage';
 import { Seo } from '../components/Seo';
 import { TaglineReveal } from '../components/TaglineReveal';
-import { connections, site } from '../content';
+import { connections } from '../content';
 
 export function Home() {
   return (
     <>
       <Seo
-        title="Centrl | One place for everything you use"
-        description="Centrl connects the tools a small service business already uses. Ask once. Agents handle follow-ups, support replies, scheduling, and the admin in between. $149 a month."
+        title="Centrl | Your AI workforce, in one place"
+        description="Discover, deploy, and manage specialized AI agents in one workspace. Planned subscriptions from free to $149 per month."
         path="/"
       />
 
@@ -30,20 +30,17 @@ export function Home() {
       <section className="hero">
         <div className="hero-copy">
           <h1>
-            <span>One place for</span>
-            <span className="dim">everything you use.</span>
+            <span>Your AI workforce,</span>
+            <span className="dim">in one place.</span>
           </h1>
           <p>
-            Ask once. Centrl handles the rest. Connect the tools your service business already runs, then agents
-            execute the follow-ups, replies, and scheduling.
+            Discover specialized agents, connect the tools you already use, and delegate recurring work. Built for independent professionals and small teams.
           </p>
           <div className="cta-row">
-            <Link to="/contact" className="cta">
-              Start with Centrl
+            <Link to="/contact?plan=Free" className="cta">
+              Start free
             </Link>
-            <a className="cta-ghost" href={`mailto:${site.email}`}>
-              Talk to us
-            </a>
+            <Link className="cta-ghost" to="/pricing">View plans</Link>
           </div>
         </div>
         <div className="hero-motion" aria-hidden="true">
@@ -54,21 +51,21 @@ export function Home() {
       <section className="steps" id="how" aria-label="How Centrl works">
         <article>
           <h2>
-            <span>1.</span> Connect tools
+            <span>1.</span> Discover agents
           </h2>
-          <p>Link the inbox, calendar, CRM, and chat you already run. Nothing gets ripped out.</p>
+          <p>Explore specialized agents in the planned marketplace and choose the roles you need.</p>
         </article>
         <article>
           <h2>
-            <span>2.</span> Agents execute
+            <span>2.</span> Connect and delegate
           </h2>
-          <p>Centrl Support, Centrl Growth, and Centrl Ops carry the task through to a finished action.</p>
+          <p>Connect approved tools and assign a recurring workflow to your agents.</p>
         </article>
         <article>
           <h2>
-            <span>3.</span> You ask once
+            <span>3.</span> Manage the work
           </h2>
-          <p>One request. Centrl routes it, does the work, and leaves a record your team can read.</p>
+          <p>Review activity, permissions, and approvals in one workspace.</p>
         </article>
       </section>
 

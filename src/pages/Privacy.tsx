@@ -16,7 +16,7 @@ export function Privacy() {
       <article className="prose">
         <h2>What this site is</h2>
         <p>
-          This is a static marketing site for Centrl. It describes the product, the $149 monthly plan, and how to
+          This is a static marketing site for Centrl. It describes the product, planned subscription tiers, and how to
           reach us.
         </p>
         <h2>What you send us</h2>

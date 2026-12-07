@@ -6,6 +6,7 @@ import { Link, NavLink, useLocation } from 'react-router';
 type Item = { to: string; title: string; detail: string };
 
 const featureItems: Item[] = [
+  { to: '/features#marketplace', title: 'Agent marketplace', detail: 'Discover specialized agents' },
   { to: '/features#support', title: 'Centrl Support', detail: 'Questions, support email, follow-ups' },
   { to: '/features#growth', title: 'Centrl Growth', detail: 'Outreach, sales assist, lead follow-up' },
   { to: '/features#ops', title: 'Centrl Ops', detail: 'Scheduling, admin, and coordination' },
@@ -13,7 +14,7 @@ const featureItems: Item[] = [
 
 const resourceItems: Item[] = [
   { to: '/#how', title: 'How a request moves', detail: 'From one ask to a finished action' },
-  { to: '/#faq', title: 'Questions', detail: 'Fit, tools, and the monthly plan' },
+  { to: '/#faq', title: 'Questions', detail: 'Fit, tools, and subscription tiers' },
   { to: '/contact', title: 'Contact', detail: 'hello@centrl.rossinetwork.com' },
   { to: '/privacy', title: 'Privacy', detail: 'How this site handles a note to us' },
   { to: '/terms', title: 'Terms', detail: 'The terms for using this site' },
@@ -205,8 +206,8 @@ export function Nav() {
             About
           </Link>
         </div>
-        <Link to="/contact" className="cta" onClick={closeMobile}>
-          Start with Centrl
+        <Link to="/contact?plan=Free" className="cta" onClick={closeMobile}>
+          Start free
         </Link>
       </div>,
       document.body,
@@ -230,8 +231,8 @@ export function Nav() {
           </NavLink>
         </nav>
 
-        <Link to="/contact" className="cta nav-cta">
-          Start with Centrl
+        <Link to="/contact?plan=Free" className="cta nav-cta">
+          Start free
         </Link>
 
         <button

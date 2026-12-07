@@ -2,9 +2,16 @@ export const site = {
   name: 'Centrl',
   url: 'https://centrl.rossinetwork.com',
   email: 'hello@centrl.rossinetwork.com',
-  price: '$149',
-  tagline: 'One place for everything you use. Ask once. Centrl handles the rest.',
+  price: 'From $0',
+  tagline: 'Your AI workforce, in one place. Discover, deploy, and manage your agents.',
 } as const;
+
+export const plans = [
+  { name: 'Free', price: 0, audience: 'Try your first agent', agents: '1 starter agent', features: ['Limited usage', 'Basic activity view', 'Explore the agent catalog'] },
+  { name: 'Personal', price: 19, audience: 'Independent professionals', agents: '3 active agents', features: ['Individual workspace', 'Capped monthly usage', 'Connected tools'] },
+  { name: 'Professional', price: 49, audience: 'Entrepreneurs and consultants', agents: '10 active agents', features: ['Higher usage allowance', 'More integrations', 'Task history and approvals'] },
+  { name: 'Business', price: 149, audience: 'Small teams', agents: 'Up to 25 active agents', features: ['Shared workspace', 'Permission controls', 'Pooled usage credits'] },
+] as const;
 
 export const connections = [
   { name: 'Inbox', detail: 'Support mail and the follow-ups that stall there.' },
@@ -20,7 +27,7 @@ export const connections = [
 export const faqs = [
   {
     q: 'What is Centrl?',
-    a: 'Centrl is AI-native software for small service businesses. It connects the tools you already use, then agents execute work: follow-ups, support replies, scheduling, and organizing information.',
+    a: 'Centrl is an AI workforce workspace and curated agent marketplace. Discover specialized agents, connect approved tools, delegate recurring work, and keep track of what happens.',
   },
   {
     q: 'Is Centrl another chatbot?',
@@ -28,15 +35,15 @@ export const faqs = [
   },
   {
     q: 'Who is it for?',
-    a: 'Owners and operators of small service businesses, about 2 to 30 people, who lose hours to admin across email, calendars, CRM, and chat.',
+    a: 'Independent professionals, entrepreneurs, consultants, and small knowledge-service teams of up to 10 people who already use AI for work.',
   },
   {
     q: 'What do the three lines cover?',
     a: 'Centrl Support handles customer questions, support email, and follow-ups. Centrl Growth handles marketing execution, sales assist, and lead follow-up. Centrl Ops handles scheduling, workflow coordination, admin, and organizing information.',
   },
   {
-    q: 'What does $149 a month include?',
-    a: 'One subscription. All three lines. Connections to the tools you already run, one place to ask, and a record of what was done. We talk through the setup before anything is switched on.',
+    q: 'What does the Business plan include?',
+    a: 'The planned $149 monthly Business plan includes a shared workspace, up to 25 active agents, permission controls, and pooled usage credits. Exact connections and limits are confirmed before activation.',
   },
   {
     q: 'Which tools does it connect to?',
@@ -47,9 +54,10 @@ export const faqs = [
     a: 'Use the contact form or write to hello@centrl.rossinetwork.com. Tell us the size of the team and the work you want handled first.',
   },
   {
-    q: 'Are there other plans?',
-    a: 'The published plan is $149 a month. If your setup needs a different shape, contact us. We do not list extra tiers.',
+    q: 'What plans will be available?',
+    a: 'The planned tiers are Free ($0), Personal ($19), Professional ($49), and Business ($149) per month. Early-access requests do not start a paid subscription.',
   },
+  { q: 'How does the marketplace work?', a: 'The planned marketplace will let you discover curated agents built for specific roles. Optional paid third-party listings will show their own price before purchase.' },
 ] as const;
 
 export const howSteps = [
@@ -80,11 +88,3 @@ export const howSteps = [
   },
 ] as const;
 
-export const includes = [
-  'Centrl Support, Centrl Growth, and Centrl Ops',
-  'A setup conversation before the first workflow goes live',
-  'Connections aimed at the tools you already pay for',
-  'One place to ask, with a record of what was done',
-  'Review before customer-facing messages go out',
-  'A single monthly subscription for a team of about 2 to 30',
-] as const;

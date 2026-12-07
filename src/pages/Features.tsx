@@ -9,19 +9,24 @@ export function Features() {
     <>
       <Seo
         title="Features | Centrl"
-        description="Centrl Support, Centrl Growth, and Centrl Ops. Connect the tools you already use. Ask once. Agents execute the work."
+        description="Discover agent roles in the Centrl marketplace and manage approved integrations, delegated work, and activity in one workspace."
         path="/features"
       />
       <header className="page-hero">
         <h1>
-          Three lines of work.
-          <span className="dim"> One ask.</span>
+          Specialized agents.
+          <span className="dim"> One workspace.</span>
         </h1>
         <p>
-          Centrl is not a general chatbot and not a replacement for your stack. It connects the tools a small service
-          business already runs, then agents execute support, growth, and operations work.
+          Centrl is designed for independent professionals and small teams. The workspace brings agents, integrations, permissions, and task history together. The examples below illustrate possible agent roles, not live customer results.
         </p>
       </header>
+
+      <section className="custom-plan" id="marketplace">
+        <h2>Agent marketplace</h2>
+        <p>Discover and acquire specialized agents for research, administrative work, marketing, and operations. The planned catalog will include curated role descriptions and optional paid third-party listings. Deploy selected agents into your workspace and manage their access there.</p>
+        <Link to="/pricing" className="text-link">Compare workspace plans</Link>
+      </section>
 
       <section className="feature" id="support">
         <div className="feature-copy">
@@ -59,8 +64,7 @@ export function Features() {
         <div className="feature-copy">
           <h2>Centrl Ops</h2>
           <p>
-            Scheduling, workflow coordination, admin, and organizing information. The work of keeping a 2 to 30 person
-            shop from tripping over its own calendar.
+            Scheduling, workflow coordination, admin, and organizing information for independent professionals and small teams.
           </p>
           <ul className="plain">
             <li>Overlapping visits are caught before the crew drives them.</li>

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router';
 import { Seo } from '../components/Seo';
-import { site } from '../content';
+import { plans, site } from '../content';
 
 type Field = 'name' | 'email' | 'business' | 'message';
 type Errors = Partial<Record<Field, string>>;
@@ -8,6 +9,8 @@ type Errors = Partial<Record<Field, string>>;
 const lines = ['Centrl Support', 'Centrl Growth', 'Centrl Ops'] as const;
 
 export function Contact() {
+  const [params] = useSearchParams();
+  const initialPlan = plans.find(plan => plan.name === params.get('plan'))?.name ?? 'Free';
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -22,6 +25,7 @@ export function Contact() {
     const business = String(data.get('business') ?? '').trim();
     const message = String(data.get('message') ?? '').trim();
     const team = String(data.get('team') ?? '').trim();
+    const plan = String(data.get('plan') ?? '').trim();
     const picked = lines.filter((line) => data.get(line) === 'on');
 
     const next: Errors = {};
@@ -44,6 +48,7 @@ export function Contact() {
       `Business: ${business}`,
       `Email: ${email}`,
       `Team size: ${team || 'Not specified'}`,
+      `Planned tier: ${plan || 'Not specified'}`,
       `Lines: ${picked.length ? picked.join(', ') : 'Not specified'}`,
       '',
       message,
@@ -81,14 +86,14 @@ export function Contact() {
           <span className="dim"> want handled.</span>
         </h1>
         <p>
-          The published plan is $149 a month. This form opens your email app with a note to {site.email}. It does not
+          Join early access for your preferred workspace tier. This form opens your email app with a note to {site.email}. It does not
           send the message to a server on this site.
         </p>
       </header>
 
       <div className="contact-grid">
         <div className="contact-aside">
-          <p>Include the team size and which line should go first: Support, Growth, or Ops.</p>
+          <p>Choose your proposed plan and tell us what recurring work you want to delegate. No payment is collected.</p>
           <p>
             Or write directly to <a href={`mailto:${site.email}`}>{site.email}</a>.
           </p>
@@ -133,11 +138,17 @@ export function Contact() {
             </div>
             <div className="field">
               <label htmlFor="team">Team size</label>
-              <select id="team" name="team" defaultValue="6 to 15">
+              <select id="team" name="team" defaultValue="Just me">
+                <option>Just me</option>
                 <option>2 to 5</option>
-                <option>6 to 15</option>
-                <option>16 to 30</option>
-                <option>More than 30</option>
+                <option>6 to 10</option>
+                <option>More than 10</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="plan">Preferred plan</label>
+              <select id="plan" name="plan" defaultValue={initialPlan}>
+                {plans.map(plan => <option key={plan.name} value={plan.name}>{plan.name} (${plan.price}/month)</option>)}
               </select>
             </div>
             <fieldset className="field">
@@ -157,7 +168,7 @@ export function Contact() {
               {errors.message ? <p id="message-error" className="field-error">{errors.message}</p> : null}
             </div>
             <button type="submit" className="cta">
-              Start with Centrl
+              Request early access
             </button>
           </form>
         )}
