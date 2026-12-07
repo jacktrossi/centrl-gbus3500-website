@@ -216,7 +216,7 @@ export function Nav() {
     <>
       <header className="nav">
         <Link to="/" className="brand" aria-label="Centrl home">
-          <img src="/centrl-logo-light.svg" alt="" width={100} height={25} style={{ display: 'block', objectFit: 'contain', flexShrink: 0 }} />
+          <img src="/centrl-logo-light.png" alt="" width={100} height={25} style={{ display: 'block', objectFit: 'contain', flexShrink: 0 }} />
         </Link>
 
         <nav className="nav-links" aria-label="Primary">
