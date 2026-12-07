@@ -1,22 +1,27 @@
-import { connections } from '../content';
+import logos from '../integrationLogos.json';
 
 export function Marquee() {
-  const names = connections.map((item) => item.name);
+  const items = logos.map(({ name, svg }) => ({ name, src: `data:image/svg+xml,${encodeURIComponent(svg)}` }));
   return (
-    <div className="marquee">
-      <p className="marquee-caption">Designed to sit beside the tools small teams already run</p>
+    <section className="marquee" aria-label="Illustrative integration ecosystem">
+      <div className="marquee-heading">
+        <p className="marquee-caption">Designed to connect with the tools you already use.</p>
+        <p className="marquee-note">Planned integration ecosystem. Availability varies.</p>
+      </div>
+      <div className="marquee-window">
       <div className="marquee-track">
         <ul>
-          {names.map((name) => (
-            <li key={name}>{name}</li>
+          {items.map(({ name, src }) => (
+            <li key={name} data-app={name}><img src={src} alt="" width={30} height={30} /><span>{name}</span></li>
           ))}
         </ul>
         <ul aria-hidden="true">
-          {names.map((name) => (
-            <li key={`dup-${name}`}>{name}</li>
+          {items.map(({ name, src }) => (
+            <li key={`dup-${name}`} data-app={name}><img src={src} alt="" width={30} height={30} /><span>{name}</span></li>
           ))}
         </ul>
       </div>
-    </div>
+      </div>
+    </section>
   );
 }

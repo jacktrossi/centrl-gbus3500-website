@@ -513,33 +513,46 @@ svg {
   overflow: hidden;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  padding: 14px 0 16px;
+  padding: 24px 0 28px;
 }
 
+.marquee-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 20px; row-gap: 4px; padding: 0 var(--pad) 22px; }
 .marquee-caption {
-  padding: 0 var(--pad) 12px;
-  color: #9a9a9a;
-  font-size: 13px;
+  color: #d5d5d5;
+  font-size: 14px;
+  font-weight: 520;
 }
+.marquee-note { color: #777; font-size: 11px; }
+.marquee-window { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 38s linear infinite;
+  animation: marquee 70s linear infinite;
 }
 
 .marquee ul {
   display: flex;
-  gap: 36px;
-  padding-right: 36px;
+  gap: 42px;
+  padding-right: 42px;
+  align-items: center;
 }
 
 .marquee li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
   color: #d5d5d5;
-  font-size: 15px;
+  font-size: 17px;
+  font-weight: 500;
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
+.marquee li img { width: 30px; height: 30px; object-fit: contain; flex: none; }
+.marquee li[data-app="GitHub"] img, .marquee li[data-app="Linear"] img { filter: brightness(0) invert(1); }
+.marquee li[data-app="Stripe"] img, .marquee li[data-app="HubSpot"] img { width: 78px; }
+.marquee li[data-app="HubSpot"] img { filter: brightness(1.7); }
+.marquee li[data-app="Stripe"] span, .marquee li[data-app="HubSpot"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .marquee:hover .marquee-track {
   animation-play-state: paused;
@@ -1702,6 +1715,7 @@ figcaption {
     justify-content: center;
     animation: none;
   }
+  .marquee-window { mask-image: none; }
 
   .marquee ul[aria-hidden="true"] {
     display: none;
